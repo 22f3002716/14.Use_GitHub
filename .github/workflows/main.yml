@@ -14,3 +14,22 @@ jobs:
 
       - name: 22f3002716@ds.study.iitm.ac.in
         run: echo "Hello, world!"
+
+      # Cache dependencies (example for Node.js, adapt if using Python)
+      - name: Cache dependencies
+        id: cache-step
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: cache-8d518d8
+          restore-keys: |
+            cache-8d518d8
+
+      # Prime cache step
+      - name: prime-cache-8d518d8
+        run: |
+          if [ "${{ steps.cache-step.outputs.cache-hit }}" == "true" ]; then
+            echo "Cache hit!"
+          else
+            echo "Cache miss!"
+          fi
